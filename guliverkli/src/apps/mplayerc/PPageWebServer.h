@@ -48,6 +48,7 @@ public:
 	CStaticLink m_launch;
 	BOOL m_fWebServerPrintDebugInfo;
 	BOOL m_fWebServerUseCompression;
+	BOOL m_fWebServerLocalhostOnly;
 	BOOL m_fWebRoot;
 	CString m_WebRoot;
 
