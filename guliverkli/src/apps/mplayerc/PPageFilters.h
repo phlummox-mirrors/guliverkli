@@ -22,6 +22,22 @@
 #pragma once
 
 #include "PPageBase.h"
+#include "afxwin.h"
+
+class CPPageFiltersListBox : public CCheckListBox
+{
+	DECLARE_DYNAMIC(CPPageFiltersListBox)
+
+public:
+	CPPageFiltersListBox();
+
+protected:
+	virtual void PreSubclassWindow();
+	virtual INT_PTR OnToolHitTest(CPoint point, TOOLINFO* pTI) const;
+
+	DECLARE_MESSAGE_MAP()
+	afx_msg BOOL OnToolTipNotify(UINT id, NMHDR* pNMHDR, LRESULT* pResult);
+};
 
 // CPPageFilters dialog
 
@@ -35,6 +51,8 @@ public:
 
 // Dialog Data
 	enum { IDD = IDD_PPAGEFILTERS };
+	CPPageFiltersListBox m_listSrc;
+	CPPageFiltersListBox m_listTra;
 
 protected:
 	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
@@ -42,32 +60,4 @@ protected:
 	virtual BOOL OnApply();
 
 	DECLARE_MESSAGE_MAP()
-
-public:
-	BOOL m_cdda;
-	BOOL m_cdxa;
-	BOOL m_vts;
-	BOOL m_flic;
-	BOOL m_dvd2avi;
-	BOOL m_dtsac3;
-	BOOL m_shoutcast;
-	BOOL m_avi;
-	BOOL m_matroska;
-	BOOL m_realmedia;
-	BOOL m_realvideo;
-	BOOL m_realaudio;
-	BOOL m_mpeg;
-	BOOL m_mpeg1;
-	BOOL m_mpeg2;
-	BOOL m_mpa;
-	BOOL m_radgt;
-	BOOL m_roq;
-	BOOL m_ogg;
-	BOOL m_lpcm;
-	BOOL m_ac3;
-	BOOL m_dts;
-	BOOL m_aac;
-	BOOL m_nut;
-	BOOL m_diracsplitter;
-	BOOL m_diracvideo;
 };
