@@ -53,4 +53,5 @@ public:
 	BOOL m_matroska;
 	BOOL m_realmedia;
 	BOOL m_shoutcast;
+	BOOL m_avi;
 };
