@@ -23,6 +23,7 @@
 
 #include "PPageFileInfoClip.h"
 #include "PPageFileInfoDetails.h"
+#include "PPageFileInfoRes.h"
 
 class CMainFrame;
 
@@ -35,6 +36,7 @@ class CPPageFileInfoSheet : public CPropertySheet
 private:
 	CPPageFileInfoClip m_clip;
 	CPPageFileInfoDetails m_details;
+	CPPageFileInfoRes m_res;
 
 public:
 	CPPageFileInfoSheet(CString fn, CMainFrame* pParentWnd);
