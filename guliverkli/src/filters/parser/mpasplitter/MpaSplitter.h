@@ -35,9 +35,9 @@ protected:
 
 	STDMETHODIMP GetDuration(LONGLONG* pDuration);
 
-	bool InitDeliverLoop();
-	void SeekDeliverLoop(REFERENCE_TIME rt);
-	bool DoDeliverLoop();
+	bool DemuxInit();
+	void DemuxSeek(REFERENCE_TIME rt);
+	bool DemuxLoop();
 
 public:
 	CMpaSplitterFilter(LPUNKNOWN pUnk, HRESULT* phr);
