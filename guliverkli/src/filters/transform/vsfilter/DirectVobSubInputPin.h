@@ -33,7 +33,6 @@ public:
     CDirectVobSubInputPin(CDirectVobSubFilter* pFilter, HRESULT* phr);
 
 	// IPin
-	STDMETHODIMP Disconnect();
 	STDMETHODIMP GetAllocator(IMemAllocator** ppAllocator);
 	STDMETHODIMP NotifyAllocator(IMemAllocator* pAllocator, BOOL bReadOnly);
 
