@@ -71,7 +71,9 @@ class AP4_MdhdAtom : public AP4_Atom
     AP4_UI32 m_TimeScale;
     AP4_UI32 m_Duration;
     char     m_Language[3];
-    AP4_UI08 m_Reserved1[28];
+    AP4_UI08 m_Reserved1[8];
+    AP4_UI08 m_Reserved2[8];
+    AP4_UI08 m_Reserved3[8];
 };
 
 #endif // _AP4_MDHD_ATOM_H_
