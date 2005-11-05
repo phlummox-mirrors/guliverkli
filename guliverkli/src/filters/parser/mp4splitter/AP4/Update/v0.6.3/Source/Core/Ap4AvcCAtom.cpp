@@ -40,7 +40,7 @@ AP4_AvcCAtom::AP4_AvcCAtom(AP4_Size         size,
                            AP4_ByteStream&  stream)
 	: AP4_Atom(AP4_ATOM_TYPE_AVCC)
 {
-	size -= 8;
+	size -= AP4_ATOM_HEADER_SIZE;
 	m_DecoderInfo.SetDataSize(size);
 	stream.Read(m_DecoderInfo.UseData(), size);    
 }
