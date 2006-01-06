@@ -50,30 +50,27 @@ class AP4_MdhdAtom : public AP4_Atom
 {
  public:
     // methods
-    AP4_MdhdAtom(AP4_UI32    creation_time,
-                 AP4_UI32    modification_time,
+    AP4_MdhdAtom(AP4_UI64    creation_time,
+                 AP4_UI64    modification_time,
                  AP4_UI32    time_scale,
-                 AP4_UI32    duration,
+                 AP4_UI64    duration,
                  const char* language);
     AP4_MdhdAtom(AP4_Size size, AP4_ByteStream& stream);
     virtual AP4_Result InspectFields(AP4_AtomInspector& inspector);
     virtual AP4_Result WriteFields(AP4_ByteStream& stream);
 
     AP4_UI32 GetDurationMs();
-    AP4_UI32 GetDuration()  { return m_Duration;  }
+    AP4_UI64 GetDuration()  { return m_Duration;  }
     AP4_UI32 GetTimeScale() { return m_TimeScale; }
 	AP4_String GetLanguage() { return AP4_String(m_Language, 3); }
 
  private:
     // members
-    AP4_UI32 m_CreationTime;
-    AP4_UI32 m_ModificationTime;
+    AP4_UI64 m_CreationTime;
+    AP4_UI64 m_ModificationTime;
     AP4_UI32 m_TimeScale;
-    AP4_UI32 m_Duration;
+    AP4_UI64 m_Duration;
     char     m_Language[3];
-    AP4_UI08 m_Reserved1[8];
-    AP4_UI08 m_Reserved2[8];
-    AP4_UI08 m_Reserved3[8];
 };
 
 #endif // _AP4_MDHD_ATOM_H_

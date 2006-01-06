@@ -57,7 +57,7 @@ public:
 
 	AP4_Result LookupFont(AP4_UI16 Id, AP4_String& Name)
 	{
-		for(int i = 0; i < m_FontRecords.ItemCount(); i++)
+		for(unsigned long i = 0; i < m_FontRecords.ItemCount(); i++)
 		{
 			if(m_FontRecords[i].Id == Id)
 			{

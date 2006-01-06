@@ -37,10 +37,10 @@
 /*----------------------------------------------------------------------
 |       AP4_MdhdAtom::AP4_MdhdAtom
 +---------------------------------------------------------------------*/
-AP4_MdhdAtom::AP4_MdhdAtom(AP4_UI32    creation_time,
-                           AP4_UI32    modification_time,
+AP4_MdhdAtom::AP4_MdhdAtom(AP4_UI64    creation_time,
+                           AP4_UI64    modification_time,
                            AP4_UI32    time_scale,
-                           AP4_UI32    duration,
+                           AP4_UI64    duration,
                            const char* language) :
     AP4_Atom(AP4_ATOM_TYPE_MDHD, 20+AP4_FULL_ATOM_HEADER_SIZE, true),
     m_CreationTime(creation_time),
@@ -68,19 +68,18 @@ AP4_MdhdAtom::AP4_MdhdAtom(AP4_Size size, AP4_ByteStream& stream) :
     m_Language[2] = 0;
 
     if (m_Version == 0) {
-        // we only deal with version 0 for now
-        stream.ReadUI32(m_CreationTime);
-        stream.ReadUI32(m_ModificationTime);
+		AP4_UI32 tmp = 0;
+        stream.ReadUI32(tmp); m_CreationTime = tmp;
+        stream.ReadUI32(tmp); m_ModificationTime = tmp;
         stream.ReadUI32(m_TimeScale);
-        stream.ReadUI32(m_Duration);
+        stream.ReadUI32(tmp); m_Duration = tmp;
+	} else if (m_Version == 1) {
+        stream.ReadUI64(m_CreationTime);
+        stream.ReadUI64(m_ModificationTime);
+        stream.ReadUI32(m_TimeScale);
+        stream.ReadUI64(m_Duration);
     } else {
-        // stream.ReadUI64(m_CreationTime);
-        stream.Read((void*)m_Reserved1, sizeof(m_Reserved1));
-        // stream.ReadUI64(m_ModificationTime);
-        stream.Read((void*)m_Reserved2, sizeof(m_Reserved2));
-        stream.ReadUI32(m_TimeScale);
-        //stream.ReadUI64(m_Duration);
-        stream.Read((void*)m_Reserved3, sizeof(m_Reserved3));
+		// TODO
     }
     
     unsigned char lang[2];
@@ -109,17 +108,25 @@ AP4_MdhdAtom::WriteFields(AP4_ByteStream& stream)
 
     if (m_Version == 0) {
         // we only deal with version 0 for the moment
-        result = stream.WriteUI32(m_CreationTime);
+        result = stream.WriteUI32((AP4_UI32)m_CreationTime);
         if (AP4_FAILED(result)) return result;
-        result = stream.WriteUI32(m_ModificationTime);
+        result = stream.WriteUI32((AP4_UI32)m_ModificationTime);
         if (AP4_FAILED(result)) return result;
         result = stream.WriteUI32(m_TimeScale);
         if (AP4_FAILED(result)) return result;
-        result = stream.WriteUI32(m_Duration);
+        result = stream.WriteUI32((AP4_UI32)m_Duration);
+        if (AP4_FAILED(result)) return result;
+    } else if (m_Version == 1) {
+        result = stream.WriteUI64(m_CreationTime);
+        if (AP4_FAILED(result)) return result;
+        result = stream.WriteUI64(m_ModificationTime);
+        if (AP4_FAILED(result)) return result;
+        result = stream.WriteUI32(m_TimeScale);
+        if (AP4_FAILED(result)) return result;
+        result = stream.WriteUI64(m_Duration);
         if (AP4_FAILED(result)) return result;
     } else {
-        result = stream.Write(m_Reserved1, sizeof(m_Reserved1));
-        if (AP4_FAILED(result)) return result;
+		// TODO
     }
 
     // write the language
@@ -151,7 +158,7 @@ AP4_Result
 AP4_MdhdAtom::InspectFields(AP4_AtomInspector& inspector)
 {
     inspector.AddField("timescale", m_TimeScale);
-    inspector.AddField("duration", m_Duration);
+    inspector.AddField("duration", (AP4_UI32)m_Duration); // TODO
     inspector.AddField("duration(ms)", GetDurationMs());
     char language[4];
     AP4_StringFormat(language, sizeof(language), 

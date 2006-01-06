@@ -48,8 +48,8 @@ typedef unsigned long  AP4_Offset;
 typedef unsigned long  AP4_Range;
 typedef unsigned long  AP4_Cardinal;
 typedef unsigned long  AP4_Ordinal;
-typedef unsigned long  AP4_TimeStamp;
-typedef unsigned long  AP4_Duration;
+// typedef unsigned long  AP4_TimeStamp;
+// typedef unsigned long  AP4_Duration;
 typedef int            AP4_Coordinate;
 typedef int            AP4_Distance;
 typedef int            AP4_Integer;
@@ -60,6 +60,8 @@ typedef float          AP4_Float;
 typedef std::string    AP4_String;
 typedef unsigned char  AP4_Byte;
 
+typedef unsigned long long AP4_TimeStamp;
+typedef unsigned long long AP4_Duration;
 typedef unsigned long long AP4_UI64;
 
 #endif // _AP4_TYPES_H_
