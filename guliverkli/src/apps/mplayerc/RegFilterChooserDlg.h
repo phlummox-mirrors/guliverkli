@@ -35,7 +35,7 @@ public:
 	CRegFilterChooserDlg(CWnd* pParent = NULL);   // standard constructor
 	virtual ~CRegFilterChooserDlg();
 
-	CList<Filter*> m_filters;
+	CList<FilterOverride*> m_filters;
 
 // Dialog Data
 	enum { IDD = IDD_ADDREGFILTER };
