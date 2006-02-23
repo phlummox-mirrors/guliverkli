@@ -54,7 +54,7 @@ public:
     virtual AP4_Result WriteFields(AP4_ByteStream& stream) { return AP4_FAILURE; }
 
 	AP4_UI32 GetMovieResourceSize() const { return m_MovieResourceSize; }
-    AP4_DataBuffer* GetData() { return &m_Data; }
+    const AP4_DataBuffer& GetDataBuffer() { return m_Data; }
 
 private:
 	AP4_UI32 m_MovieResourceSize;
