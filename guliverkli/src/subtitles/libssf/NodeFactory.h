@@ -28,7 +28,7 @@ namespace ssf
 	class NodeFactory
 	{
 		Reference* m_root;
-		CAtlStringMapW<Node*> m_nodes;
+		StringMapW<Node*> m_nodes;
 		CAtlList<CStringW> m_newnodes;
 		bool m_predefined;
 
