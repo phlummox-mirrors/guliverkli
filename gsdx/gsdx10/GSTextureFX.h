@@ -37,19 +37,6 @@ public:
 		float _pad[2];
 	};
 
-	union GSSelector
-	{
-		struct
-		{
-			DWORD iip:1;
-			DWORD prim:2;
-		};
-
-		DWORD dw;
-
-		operator DWORD() {return dw & 0x7;}
-	};
-
 	struct PSConstantBuffer
 	{
 		D3DXVECTOR4 FogColor;
@@ -86,6 +73,19 @@ public:
 		DWORD dw;
 
 		operator DWORD() {return dw & 0x3ffff;}
+	};
+
+	union GSSelector
+	{
+		struct
+		{
+			DWORD iip:1;
+			DWORD prim:2;
+		};
+
+		DWORD dw;
+
+		operator DWORD() {return dw & 0x7;}
 	};
 
 	union PSSamplerSelector

@@ -94,6 +94,8 @@ void GSRenderer::OnClose()
 
 void GSRenderer::VSync(int field)
 {
+	GSPerfMonAutoTimer pmat(m_perfmon);
+
 	m_field = !!field;
 
 	MSG msg;
@@ -314,7 +316,9 @@ void GSRenderer::Merge(FlipInfo src[2], GSTexture2D& dst)
 	
 	m_dev->PSSetConstantBuffers(0, 1, &m_dev.m_merge.cb.p);
 
-	m_dev.PSSetShaderResources(src[0].t ? src[0].t : m_dev.m_tex_1x1, src[1].t ? src[1].t : m_dev.m_tex_1x1);
+	m_dev.PSSetShaderResources(
+		src[0].t ? src[0].t : m_dev.m_tex_1x1, 
+		src[1].t ? src[1].t : m_dev.m_tex_1x1);
 
 	m_dev.PSSet(m_dev.m_merge.ps, m_dev.m_ss_linear);
 

@@ -82,13 +82,3 @@ protected:
 public:
 	GSRendererSWFP(BYTE* base, bool mt, void (*irq)(), bool nloophack);
 };
-/*
-class GSRendererSWFX : public GSRendererSW<GSVertexSWFX>
-{
-protected:
-	void VertexKick(bool skip);
-
-public:
-	GSRendererSWFX();
-};
-*/

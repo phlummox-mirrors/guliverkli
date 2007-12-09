@@ -21,6 +21,8 @@
 
 #pragma once
 
+#pragma pack(push, 1)
+
 __declspec(align(16)) union GSVertexHW
 {
 	struct
@@ -38,3 +40,5 @@ __declspec(align(16)) union GSVertexHW
 	GSVertexHW& operator = (GSVertexHW& v) {m128i[0] = v.m128i[0]; m128i[1] = v.m128i[1]; return *this;}
 #endif
 };
+
+#pragma pack(pop)

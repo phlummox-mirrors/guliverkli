@@ -38,8 +38,6 @@ protected:
 	int m_crc;
 	int m_frameskip;
 
-	GSPerfMon m_perfmon;
-
 public:
 	GSRenderer(BYTE* base, bool mt, void (*irq)(), bool nloophack);
 	virtual ~GSRenderer();

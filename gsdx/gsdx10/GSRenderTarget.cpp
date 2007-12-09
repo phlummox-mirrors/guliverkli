@@ -56,8 +56,6 @@ void GSTextureCache::GSRenderTarget::Update()
 
 	if(r.IsRectEmpty()) return;
 
-	// s->m_perfmon.Put(GSPerfMon::WriteRT, 1);
-
 	HRESULT hr;
 
 	if(r.right > 1024) {ASSERT(0); r.right = 1024;}
@@ -94,9 +92,9 @@ void GSTextureCache::GSRenderTarget::Update()
 
 	m_tc->m_renderer->m_dev->UpdateSubresource(texture, 0, &box, buff, pitch, 0);
 
-	D3DXVECTOR4 dst(m_scale.x * r.left, m_scale.y * r.top, m_scale.x * r.right, m_scale.y * r.bottom);
+	D3DXVECTOR4 dr(m_scale.x * r.left, m_scale.y * r.top, m_scale.x * r.right, m_scale.y * r.bottom);
 
-	m_tc->m_renderer->m_dev.StretchRect(texture, m_texture, dst);
+	m_tc->m_renderer->m_dev.StretchRect(texture, m_texture, dr);
 
 	m_tc->m_renderer->m_dev.Recycle(texture);
 }
