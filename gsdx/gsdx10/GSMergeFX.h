@@ -21,7 +21,7 @@
 
 #pragma once
 
-#include "GSDevice.h"
+#include "GSDeviceDX10.h"
 
 class GSMergeFX
 {
@@ -51,7 +51,7 @@ public:
 	#pragma pack(pop)
 
 private:
-	GSDevice* m_dev;
+	GSDeviceDX10* m_dev;
 	CComPtr<ID3D10Buffer> m_vb;
 	CComPtr<ID3D10InputLayout> m_il;
 	CComPtr<ID3D10VertexShader> m_vs;
@@ -61,7 +61,7 @@ private:
 public:
 	GSMergeFX();
 
-	bool Create(GSDevice* dev);
+	bool Create(GSDeviceDX10* dev);
 
-	void Draw(GSTexture2D* st, GSVector4* sr, GSTexture2D& dt, PSSelector sel, PSConstantBuffer& cb);
+	void Draw(GSTextureDX10* st, GSVector4* sr, GSTextureDX10& dt, PSSelector sel, PSConstantBuffer& cb);
 };
