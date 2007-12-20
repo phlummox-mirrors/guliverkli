@@ -21,7 +21,9 @@
 
 #pragma once
 
-#include "GSDeviceDX10.h"
+// FIXME
+class GSDeviceDX10;
+class GSTextureDX10;
 
 class GSMergeFX
 {
@@ -62,6 +64,5 @@ public:
 	GSMergeFX();
 
 	bool Create(GSDeviceDX10* dev);
-
 	void Draw(GSTextureDX10* st, GSVector4* sr, GSTextureDX10& dt, PSSelector sel, PSConstantBuffer& cb);
 };
