@@ -33,4 +33,8 @@ extern const DWORD columnTable32[8][8];
 extern const DWORD columnTable16[8][16];
 extern const DWORD columnTable8[16][16];
 extern const DWORD columnTable4[16][32];
+extern const DWORD clutTableT32I8[128];
+extern const DWORD clutTableT32I4[16]; 
+extern const DWORD clutTableT16I8[32];
+extern const DWORD clutTableT16I4[16];
 extern const int primVertexCount[8];
