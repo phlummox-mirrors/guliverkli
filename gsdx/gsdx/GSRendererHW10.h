@@ -31,7 +31,7 @@ protected:
 	GSTextureFX10 m_tfx;
 
 	void VertexKick(bool skip);
-	void DrawingKick(bool skip);
+	void DrawingKick(GSVertexHW10* v, int& count); // TODO
 	void Draw();
 	bool WrapZ(DWORD maxz);
 
