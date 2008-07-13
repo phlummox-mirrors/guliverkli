@@ -28,7 +28,7 @@
 
 #pragma pack(push, 1)
 
-struct GSVertex
+__declspec(align(16)) struct GSVertex
 {
 	union
 	{
