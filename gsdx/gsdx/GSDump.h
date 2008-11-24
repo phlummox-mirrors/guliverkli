@@ -51,7 +51,7 @@ public:
 	GSDump();
 	virtual ~GSDump();
 
-	void Open(LPCTSTR fn, DWORD crc, const freezeData& fd, const void* regs);
+	void Open(LPCTSTR fn, DWORD crc, const GSFreezeData& fd, const void* regs);
 	void ReadFIFO(UINT32 size);
 	void Transfer(int index, BYTE* mem, size_t size);
 	void VSync(int field, bool last, const void* regs);
