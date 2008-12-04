@@ -24,11 +24,6 @@
 #include "GSSetting.h"
 #include "resource.h"
 
-extern GSSetting g_renderers[]; 
-extern GSSetting g_psversion[];
-extern GSSetting g_interlace[];
-extern GSSetting g_aspectratio[];
-
 class GSSettingsDlg : public CDialog
 {
 	DECLARE_DYNAMIC(GSSettingsDlg)
@@ -36,11 +31,14 @@ class GSSettingsDlg : public CDialog
 private:
 	CAtlList<D3DDISPLAYMODE> m_modes;
 
-	void InitComboBox(CComboBox& combobox, const GSSetting* settings, int count, DWORD sel, DWORD maxid = ~0);
-
 public:
 	GSSettingsDlg(CWnd* pParent = NULL);   // standard constructor
 	virtual ~GSSettingsDlg();
+
+	static GSSetting g_renderers[]; 
+	static GSSetting g_psversion[];
+	static GSSetting g_interlace[];
+	static GSSetting g_aspectratio[];
 
 // Dialog Data
 	enum { IDD = IDD_CONFIG };
