@@ -37,7 +37,7 @@ public:
 	int GetWidth() const {return m_desc.w;}
 	int GetHeight() const {return m_desc.h;}
 	int GetFormat() const {return m_desc.format;}
-	bool Update(CRect r, const void* data, int pitch) {return true;}
+	bool Update(const CRect& r, const void* data, int pitch) {return true;}
 	bool Map(BYTE** bits, int& pitch, const RECT* r = NULL) {return true;}
 	void Unmap() {}
 	bool Save(CString fn, bool dds = false) {return false;}
